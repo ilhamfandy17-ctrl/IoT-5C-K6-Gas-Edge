@@ -77,7 +77,7 @@ Buka `http://127.0.0.1:8080` untuk melihat dashboard. Port dapat diubah melalui 
 | Desain dashboard baru | `platform/dasbor/iot5_dasbor_5c.figcraft`, `platform/dasbor/iot5_dasbor_5c.png` |
 | API ringkasan dashboard | `platform/dasbor/server_dasbor.py`, `hasil/rekaman_dasbor_api.json` |
 | Jembatan ESP32-S3 lokal ke cloud | `tools/jembatan_serial_esp.py` |
-| Konfigurasi broker cloud dan database | `.env.contoh`, `.gitignore` |
+| Konfigurasi broker cloud dan database | `.env.contoh`, `.gitignore` | `.env`
 | Penerimaan dan validasi MQTT | `platform/ingestion/layanan_ingestion.py`, `platform/skema/muatan_v1.0.json` |
 | Skema Neon PostgreSQL | `platform/basisdata/skema.sql`, `platform/basisdata/migrasi/001_awal.sql` |
 | Kueri data dashboard/cloud | `platform/dasbor/server_dasbor.py`, `platform/basisdata/skema.sql` |
