@@ -1,7 +1,7 @@
 # Berita Acara Pengujian Integrasi 5A–5C (`I1` – `I6`) — Sisi Kelas 5C
 
 - **Pasangan Kelas 5A**: Kelompok `6` (`tenant = g06`, `device_id = g06-b01`, Tugas **P3 / D3**)
-- **Perwakilan 5A / 5C**: Moreno Rizkihakiki (`2042241088`), Muhammad Alif Al Ayyubi (`2042241070`)
+- **Perwakilan 5C**: Moch Ilham Fandy R (`2042241107`)
 - **Kontrak Berlaku**: `kontrak/kontrak_mqtt_v1.0.md` & `kontrak/kontrak_ota_v1.0.md` (v1.0)
 
 ---

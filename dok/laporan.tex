@@ -51,7 +51,7 @@
 \begin{flushleft}
 {\footnotesize\bfseries\color{navy}\MakeUppercase{Laporan Teknis Penugasan Teknologi IoT --- Kelas 5C (Sisi Platform / Cloud)}}\\[4pt]
 {\LARGE\bfseries\color{black} Platform Penerimaan Telemetri Bebas Duplikat, Dasbor Pemantauan, Distribusi OTA Aman, dan Rantai Pelaporan Statistik Otomatis \texttt{gnuplot}--\LaTeX{}}\\[8pt]
-{\normalsize \textbf{Moreno Rizkihakiki} (\texttt{2042241088}) \quad$\cdot$\quad \textbf{Muhammad Alif Al Ayyubi} (\texttt{2042241070})}\\[2pt]
+{\normalsize \textbf{Moch Ilham Fandy R} (\texttt{2042241107})}\\[2pt]
 {\small\color{slate} Implementasi Platform Kelas 5C untuk Pasangan Kelompok 6 (Tugas P3/D3, \texttt{tenant=g06}) \quad$\cdot$\quad Teknik Instrumentasi ITS \quad$\cdot$\quad 15 Desember 2026}
 \end{flushleft}
 \vspace{2pt}
@@ -62,13 +62,16 @@
 \begin{minipage}{\dimexpr\textwidth-2\fboxsep\relax}
 \vspace{4pt}
 {\small\bfseries\color{navy} RINGKASAN EKSEKUTIF}\\[3pt]
-{\small Dokumen ini menyajikan rancang bangun, pembuktian pengujian otomatis, dan evaluasi integrasi sisi platform (\textbf{Kelas 5C}) yang berpasangan dengan sisi tepi Kelompok 6 Kelas 5A pada tugas regresi konsentrasi campuran gas dinamis \textbf{P3/D3} (\emph{Gas Sensor Array Under Dynamic Gas Mixtures}, DOI \texttt{10.24432/C5WP4C}) \cite{fonollosa2015reservoir,uci_d3}. Seluruh subsistem wajib Bagian 11--12 telah diimplementasikan dan diverifikasi: (1) penerimaan data deklaratif berbasis JSON Schema (\texttt{muatan\_v1.0.json}) dengan penyimpanan utuh penolakan V1--V6 ke tabel \texttt{surat\_mati}, (2) deduplikasi QoS~1 melalui kendala \texttt{UNIQUE(device\_id, msg\_id)} di tingkat basis data SQLite, (3) dasbor operasional enam komponen D1--D6 beserta deteksi OTA mandek, (4) registri dan server pemotong biner OTA dengan pembatasan hak akses broker (\texttt{broker/acl.conf}), serta (5) rantai satu perintah \texttt{laporan\_otomatis/jalankan.sh} yang menghasilkan enam kelompok statistik Tabel~12.1 dan PDF reproduktif bertanda tangan SHA-256 tanpa \emph{shell escape}. Pemeriksaan silang kontrak dan aliran muatan tiruan lintas kelas (\textbf{Uji Integrasi \texttt{I1}}) telah dinyatakan \textbf{LULUS} via \texttt{broker.hivemq.com:1883}.}
+{\small Dokumen ini menyajikan rancang bangun, pembuktian pengujian otomatis, dan evaluasi integrasi sisi platform (\textbf{Kelas 5C}) yang berpasangan dengan sisi tepi Kelompok 6 Kelas 5A pada tugas regresi konsentrasi campuran gas dinamis \textbf{P3/D3} (\emph{Gas Sensor Array Under Dynamic Gas Mixtures}, DOI \texttt{10.24432/C5WP4C}) \cite{fonollosa2015reservoir,uci_d3}. Seluruh subsistem wajib Bagian 11--12 telah diimplementasikan dan diverifikasi: (1) penerimaan data deklaratif berbasis JSON Schema (\texttt{muatan\_v1.0.json}) dengan penyimpanan utuh penolakan V1--V6 ke tabel \texttt{surat\_mati}, (2) deduplikasi QoS~1 melalui kendala \texttt{UNIQUE(device\_id, msg\_id)} di tingkat basis data Neon PostgreSQL, (3) dasbor operasional enam komponen D1--D6 beserta deteksi OTA mandek, (4) registri dan server pemotong biner OTA dengan pembatasan hak akses broker (\texttt{broker/acl.conf}), serta (5) rantai satu perintah \texttt{laporan\_otomatis/jalankan.sh} yang menghasilkan enam kelompok statistik Tabel~12.1 dan PDF reproduktif bertanda tangan SHA-256 tanpa \emph{shell escape}. Pemeriksaan silang kontrak dan aliran muatan tiruan lintas kelas (\textbf{Uji Integrasi \texttt{I1}}) telah dinyatakan \textbf{LULUS} via \texttt{broker.hivemq.com:1883}.}
 \vspace{4pt}
 \end{minipage}%
 }
 \vspace{6pt}
 
 \section{Arsitektur Platform, Penerimaan Data, dan Basis Data}
+\subsection{Aliran Data dari Lokal ke Cloud}
+ESP32-S3 lokal mengirim keluaran inferensi melalui USB serial. \texttt{tools/jembatan\_serial\_esp.py} membaca serial, mengubah keluaran menjadi JSON kontrak v1.0, lalu menerbitkan muatan ke broker CloudAMQP melalui MQTT TLS port 8883. Layanan \texttt{platform/ingestion/layanan\_ingestion.py} berlangganan topik \texttt{iot5/+/+/\#}, memvalidasi muatan, dan menyimpannya ke Neon PostgreSQL menggunakan \texttt{DATABASE\_URL}. \texttt{platform/dasbor/server\_dasbor.py} membaca basis data cloud tersebut dan menampilkan D1--D6 pada browser lokal. Kredensial broker dan database disuntikkan dari berkas \texttt{.env} lokal yang tidak dilacak Git.
+
 \subsection{Validasi Skema Deklaratif dan Penyimpanan Surat Mati (Bagian 11.2)}
 Layanan penerimaan pada \texttt{platform/ingestion/layanan\_ingestion.py} berlangganan pola berkartu-liar \texttt{iot5/+/+/\#} \cite{oasis_mqtt5}. Setiap muatan melewati gerbang pemeriksaan berurutan sesuai Lampiran~A.4 tanpa pembuangan diam-diam: batas ukuran maksimum 4.096~byte (\texttt{terlalu\_besar}, V6), keabsahan sintaks JSON (\texttt{json\_tidak\_sah}, V1), kecocokan versi skema \texttt{"1.0"} (\texttt{versi\_tidak\_dikenal}, V2), pemeriksaan medan wajib dan tipe secara deklaratif menggunakan \texttt{Draft202012Validator} atas \texttt{platform/skema/muatan\_v1.0.json} (\texttt{medan\_hilang:<nama>} V3 dan \texttt{tipe\_salah} V4), konversi bilangan hingga di sisi server (menolak \texttt{NaN}/\texttt{Inf}), serta pencocokan \texttt{device\_id} muatan terhadap topik (\texttt{id\_tidak\_cocok}, V5).
 
@@ -196,7 +199,7 @@ Tabel~\ref{tbl:matriks5c} memuat seluruh 24 butir pengujian Lampiran~C.2 beserta
 \section{Pernyataan Integritas}
 Kami menyatakan dengan sesungguhnya bahwa:
 \begin{enumerate}[leftmargin=*,noitemsep]
-  \item Pembagian kerja yang sebenarnya adalah: Moreno Rizkihakiki (\texttt{2042241088}) membangun layanan penerimaan, skema basis data, server OTA, dan konfigurasi ACL broker; Muhammad Alif Al Ayyubi (\texttt{2042241070}) membangun dasbor pemantauan, rantai statistik \texttt{gnuplot}--\LaTeX{}, serta verifikasi pengujian \texttt{T-ING} hingga \texttt{T-SEC}.
+  \item Pembagian kerja yang sebenarnya adalah: Moch Ilham Fandy R (\texttt{2042241107}) membangun dasbor pemantauan D1--D6, penghubung lokal ke cloud, layanan penerimaan, skema Neon PostgreSQL, server OTA, konfigurasi ACL broker, rantai statistik \texttt{gnuplot}--\LaTeX{}, serta verifikasi pengujian \texttt{T-ING} hingga \texttt{T-SEC}.
   \item Seluruh angka pada laporan ini dibangkitkan secara terprogram dari berkas keluaran pengujian yang tercatat (\texttt{hasil/stat.json}, \texttt{hasil/*.csv}, \texttt{hasil/*.log}) melalui \texttt{laporan\_otomatis/nilai.tex}.
   \item Pekerjaan yang belum dijalankan (sesi integrasi papan fisik \texttt{I2}--\texttt{I6}) dilaporkan secara jujur sebagai butir terbuka dengan status \texttt{BELUM}.
   \item Seluruh pernyataan yang belum dapat diverifikasi di jaringan fisik ditandai eksplisit sebagai \texttt{[PERLU VERIFIKASI]} beserta alasannya.
@@ -205,11 +208,11 @@ Kami menyatakan dengan sesungguhnya bahwa:
 
 \vspace{0.7cm}
 \noindent
-\begin{tabularx}{\textwidth}{@{}XX@{}}
-Surabaya, 15 Desember 2026 & Surabaya, 15 Desember 2026 \\[1.2cm]
-\rule{5.4cm}{0.5pt} & \rule{5.4cm}{0.5pt} \\
-\textbf{Moreno Rizkihakiki} & \textbf{Muhammad Alif Al Ayyubi} \\
-{\small NRP 2042241088} & {\small NRP 2042241070} \\
+\begin{tabularx}{\textwidth}{@{}X@{}}
+Surabaya, 15 Desember 2026 \\[1.2cm]
+\rule{5.4cm}{0.5pt} \\
+\textbf{Moch Ilham Fandy R} \\
+{\small NRP 2042241107} \\
 \end{tabularx}
 
 \appendix
