@@ -7,8 +7,9 @@ Proyek ini merupakan kerja sama dua kelas. Kelas 5A mengerjakan perangkat ESP32-
 ## 1. Identitas & Tanggung Jawab
 
 - **Kelas / Kelompok**: Kelompok `6` Kelas `5C`
-- **Nama / NRP**: Moch Ilham Fandy R (`2042241107`)
--                 Gatam Arbi M (`2042241100`)
+- **Nama / NRP**:
+  - Moch Ilham Fandy R (`2042241107`)
+  - Gatam Arbi M (`2042241100`)
 - **Fokus tugas**: Dashboard pemantauan, penghubung lokal ke cloud, ingestion MQTT, dan penyimpanan Neon PostgreSQL
 - **Tenant / Device Terdaftar**: `g06` / `g06-b01`, `g06-b02`, `g06-b03`
 
