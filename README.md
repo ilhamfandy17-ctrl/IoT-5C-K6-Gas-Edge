@@ -174,10 +174,4 @@ Sistem diuji pada 24 Desember 2026 pukul 19.57 WIB dengan perangkat `g06-b01`. S
 
 Hasil ini menunjukkan bahwa data dari perangkat dapat melewati broker cloud dan tampil pada dashboard secara berkala. Pengujian memakai mode `replay`, yaitu data rekaman yang diputar ulang di ESP32-S3, sehingga nilai gas yang tampil bukan pembacaan sensor secara langsung.
 
-### Pengembangan selanjutnya
 
-- **Koneksi Wi-Fi langsung**: ESP32-S3 mengirim data ke broker tanpa jembatan USB.
-- **Sensor gas langsung**: masukan model berasal dari pembacaan sensor di lapangan.
-- **Uji OTA menyeluruh**: firmware dikirim dari dashboard sampai perangkat berpindah slot, termasuk uji *rollback*.
-- **Banyak perangkat**: `g06-b02` dan `g06-b03` ikut mengirim data secara bersamaan.
-- **Notifikasi alarm**: peringatan dikirim ke pengguna saat konsentrasi gas melewati ambang.
