@@ -1,0 +1,487 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Kontrak Muatan MQTT IoT5 v1.0 (Kelas 5A <-> 5C)",
+  "version": "1.0",
+  "max_payload_bytes": 4096,
+  "allowed_schema_versions": [
+    "1.0"
+  ],
+  "ranges": {
+    "co_ppm": [
+      0.0,
+      1000.0
+    ],
+    "methane_ppm": [
+      0.0,
+      1000.0
+    ],
+    "ethylene_ppm": [
+      0.0,
+      100.0
+    ],
+    "resistansi_kohm_min_excl": 0.0,
+    "resistansi_kohm_max": 100000.0,
+    "latensi_inferensi_us": [
+      0,
+      10000000
+    ]
+  },
+  "$defs": {
+    "base_fields": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "device_id",
+        "msg_id",
+        "ts",
+        "ts_sync",
+        "uptime_ms",
+        "fw_version",
+        "mode",
+        "synthetic"
+      ],
+      "properties": {
+        "schema_version": {
+          "type": "string",
+          "const": "1.0"
+        },
+        "device_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "msg_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "ts": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 40
+        },
+        "ts_sync": {
+          "type": "boolean"
+        },
+        "uptime_ms": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "fw_version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "replay",
+            "live"
+          ]
+        },
+        "synthetic": {
+          "type": "boolean"
+        }
+      }
+    }
+  },
+  "topics": {
+    "telemetry/inference": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/base_fields"
+        },
+        {
+          "required": [
+            "model_id",
+            "model_sha256",
+            "tugas",
+            "latensi_inferensi_us"
+          ],
+          "properties": {
+            "model_id": {
+              "type": "string"
+            },
+            "model_sha256": {
+              "type": "string"
+            },
+            "tugas": {
+              "type": "string",
+              "enum": [
+                "klasifikasi",
+                "regresi"
+              ]
+            },
+            "label": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "label_idx": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "skor": {
+              "type": [
+                "array",
+                "null"
+              ]
+            },
+            "nilai": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "properties": {
+                "co_ppm": {
+                  "type": "number"
+                },
+                "methane_ppm": {
+                  "type": "number"
+                },
+                "ethylene_ppm": {
+                  "type": "number"
+                }
+              }
+            },
+            "nilai_satuan": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "latensi_inferensi_us": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "sumber_cuplikan": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "telemetry/raw": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/base_fields"
+        },
+        {
+          "required": [
+            "kanal",
+            "nilai_adc",
+            "nilai_satuan",
+            "resistansi_kohm"
+          ],
+          "properties": {
+            "kanal": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "nilai_adc": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              }
+            },
+            "nilai_satuan": {
+              "type": "string"
+            },
+            "resistansi_kohm": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            },
+            "suhu_c": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "kelembapan_rh": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "catatan": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "telemetry/health": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/base_fields"
+        },
+        {
+          "required": [
+            "heap_bebas_byte",
+            "rssi_dbm",
+            "reconnect_count",
+            "publish_gagal_count",
+            "reset_reason",
+            "slot_aktif"
+          ],
+          "properties": {
+            "heap_bebas_byte": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "rssi_dbm": {
+              "type": "integer"
+            },
+            "reconnect_count": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "publish_gagal_count": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "reset_reason": {
+              "type": "string"
+            },
+            "slot_aktif": {
+              "type": "string"
+            }
+          }
+        }
+      ]
+    },
+    "event/alarm": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/base_fields"
+        },
+        {
+          "required": [
+            "jenis",
+            "tingkat",
+            "nilai_pemicu",
+            "ambang",
+            "pesan"
+          ],
+          "properties": {
+            "jenis": {
+              "type": "string",
+              "enum": [
+                "konsentrasi_tinggi",
+                "sensor_di_luar_rentang",
+                "kesehatan_perangkat",
+                "ota_gagal"
+              ]
+            },
+            "tingkat": {
+              "type": "string",
+              "enum": [
+                "info",
+                "peringatan",
+                "kritis"
+              ]
+            },
+            "nilai_pemicu": {
+              "type": "number"
+            },
+            "ambang": {
+              "type": "number"
+            },
+            "pesan": {
+              "type": "string",
+              "maxLength": 256
+            }
+          }
+        }
+      ]
+    },
+    "state/online": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/base_fields"
+        },
+        {
+          "required": [
+            "status",
+            "alasan",
+            "slot_aktif"
+          ],
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "online",
+                "offline"
+              ]
+            },
+            "alasan": {
+              "type": "string",
+              "enum": [
+                "boot",
+                "shutdown",
+                "will"
+              ]
+            },
+            "slot_aktif": {
+              "type": "string"
+            }
+          }
+        }
+      ]
+    },
+    "ota/status": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "device_id",
+        "msg_id",
+        "ts",
+        "ts_sync",
+        "campaign_id",
+        "state",
+        "fw_version_berjalan",
+        "slot_aktif"
+      ],
+      "properties": {
+        "schema_version": {
+          "type": "string",
+          "const": "1.0"
+        },
+        "device_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "msg_id": {
+          "type": "string"
+        },
+        "ts": {
+          "type": "string"
+        },
+        "ts_sync": {
+          "type": "boolean"
+        },
+        "uptime_ms": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "mode": {
+          "type": "string"
+        },
+        "synthetic": {
+          "type": "boolean"
+        },
+        "fw_version": {
+          "type": "string"
+        },
+        "campaign_id": {
+          "type": "string"
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "IDLE",
+            "OFFERED",
+            "DOWNLOADING",
+            "VERIFYING",
+            "READY_TO_BOOT",
+            "REBOOTING",
+            "SELF_TEST",
+            "CONFIRMED",
+            "FAILED",
+            "ROLLED_BACK"
+          ]
+        },
+        "state_sebelumnya": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "alasan": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "chunk_diterima": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "chunk_total": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "fw_version_berjalan": {
+          "type": "string"
+        },
+        "fw_version_sasaran": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "slot_aktif": {
+          "type": "string"
+        },
+        "slot_sasaran": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "ota/ack": {
+      "type": "object",
+      "required": [
+        "campaign_id",
+        "seq",
+        "diterima",
+        "chunk_hash_cocok"
+      ],
+      "properties": {
+        "schema_version": {
+          "type": "string",
+          "const": "1.0"
+        },
+        "device_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "campaign_id": {
+          "type": "string"
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "diterima": {
+          "type": "boolean"
+        },
+        "chunk_hash_cocok": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

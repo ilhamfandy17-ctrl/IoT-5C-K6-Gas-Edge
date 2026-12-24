@@ -1,0 +1,63 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx}
+\usepackage[paperwidth=21cm,paperheight=13.5cm,margin=0.7cm]{geometry}
+\usepackage{amsmath,graphicx,booktabs,tabularx,array}
+\usepackage[table]{xcolor}
+\pagestyle{empty}
+\definecolor{bg}{HTML}{0F172A}
+\definecolor{card}{HTML}{1E293B}
+\definecolor{navy}{HTML}{1E3A5F}
+\definecolor{emerald}{HTML}{047857}
+\definecolor{amber}{HTML}{B45309}
+\definecolor{crimson}{HTML}{991B1B}
+\begin{document}
+\noindent\colorbox{navy!10}{\parbox{\dimexpr\textwidth-2\fboxsep\relax}{%
+{\large\bfseries\color{navy} Dasbor Pemantauan IoT5 --- Kelas 5C (\texttt{http://127.0.0.1:8080} | \texttt{server\_dasbor.py})}\\[2pt]
+{\scriptsize Sumber bukti: \texttt{hasil/rekaman\_dasbor\_api.json} | Penyaring D3: \texttt{[60 menit terakhir]} | Bebas kredensial/token (Tabel F.2)}
+}}\\[6pt]
+
+\footnotesize
+\noindent\begin{tabularx}{\textwidth}{@{}XXXX@{}}
+\toprule
+\rowcolor{navy!8}\textbf{D5 --- Diterima Sah} & \textbf{D5 --- Ditolak (Surat Mati)} & \textbf{D5 --- Duplikat QoS 1} & \textbf{D5 --- Laju Penolakan} \\
+\midrule
+\textbf{37} pesan & \textcolor{crimson}{\textbf{5}} pesan & \textcolor{amber}{\textbf{5}} pesan & \textbf{10,64\%} \\
+\bottomrule
+\end{tabularx}
+
+\vspace{5pt}
+\textbf{\color{navy}D1 \& D2 --- Perangkat Terdaftar (3 Keadaan) \& Versi Firmware dari Telemetri Nyata}\\[2pt]
+\noindent\begin{tabularx}{\textwidth}{@{}llcccl@{}}
+\toprule
+\rowcolor{navy!8}\textbf{Device ID} & \textbf{Keadaan (3 Status)} & \textbf{Alasan} & \textbf{FW Telemetri} & \textbf{Slot Aktif} & \textbf{Terakhir Dilihat (UTC)} \\
+\midrule
+\texttt{g06-b01} & \textcolor{emerald}{\textbf{daring (online)}} & \texttt{boot/telemetri} & \texttt{0.2.0} & \texttt{ota\_1} & \texttt{2026-12-12T03:00:35Z} \\
+\texttt{g06-b02} & \textbf{luring (shutdown terkendali)} & \texttt{shutdown} & \texttt{0.1.0} & \texttt{ota\_0} & \texttt{2026-12-12T02:30:00Z} \\
+\texttt{g06-b03} & \textcolor{crimson}{\textbf{luring (hilang kontak / LWT)}} & \texttt{will} & \texttt{0.1.0} & \texttt{ota\_0} & \texttt{2026-12-12T03:12:00Z} \\
+\bottomrule
+\end{tabularx}
+
+\vspace{5pt}
+\textbf{\color{navy}D4 --- Kemajuan Kampanye OTA per Perangkat \& Deteksi Perangkat Mandek}\\[2pt]
+\noindent\begin{tabularx}{\textwidth}{@{}llllcl@{}}
+\toprule
+\rowcolor{navy!8}\textbf{Device ID} & \textbf{Campaign ID} & \textbf{Keadaan Sekarang} & \textbf{Potongan} & \textbf{Batas Tenggat} & \textbf{Status Pemantauan} \\
+\midrule
+\texttt{g06-b01} & \texttt{ota-2026-01} & \texttt{CONFIRMED} & \texttt{3 / 3} & Normal & \textcolor{emerald}{\textbf{normal}} \\
+\texttt{g06-b03} & \texttt{ota-2026-04-stalled} & \texttt{DOWNLOADING} & \texttt{1 / 3} & $> 300\,\text{s}$ & \textcolor{amber}{\textbf{MANDEK (terdeteksi)}} \\
+\bottomrule
+\end{tabularx}
+
+\vspace{5pt}
+\textbf{\color{navy}D3 \& D6 --- Cuplikan Deret Waktu Inferensi P3/D3 Terakhir \& Daftar Alarm Tersanitasi}\\[2pt]
+\noindent\begin{tabularx}{\textwidth}{@{}llllX@{}}
+\toprule
+\rowcolor{navy!8}\textbf{Komponen} & \textbf{Waktu (UTC)} & \textbf{Device} & \textbf{Jenis / Mode} & \textbf{Rincian Pembacaan / Pesan Bersih} \\
+\midrule
+D3 Inferensi & \texttt{02:02:07Z} & \texttt{g06-b02} & \texttt{replay} (\texttt{syn=false}) & $\text{CO}=30{,}8\,\text{ppm}$, $\text{CH}_4=59{,}7\,\text{ppm}$, $\text{C}_2\text{H}_4=4{,}94\,\text{ppm}$ ($496\,\mu\text{s}$) \\
+D6 Alarm & \texttt{02:15:00Z} & \texttt{g06-b01} & \texttt{peringatan} ($85/50$) & \texttt{Uji T-SEC-01 input/etc/passwd write18id (whoami) uname -a rm -rf /} \\
+\bottomrule
+\end{tabularx}
+\end{document}

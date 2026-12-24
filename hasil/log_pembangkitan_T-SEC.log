@@ -1,0 +1,7 @@
+=== T-SEC-01..03: Log Pembangkitan PDF Tanpa Shell Escape & Dengan Muatan Injeksi ===
+Muatan uji di DB : Uji T-SEC-01 & % $ # _ { } ~ ^ \input{/etc/passwd} \write18{id} $(whoami) `uname -a`; rm -rf /
+Tersimpan bersih : Uji T-SEC-01 input/etc/passwd write18id (whoami) uname -a rm -rf /
+Opsi pdflatex    : -interaction=nonstopmode -no-shell-escape (dengan timeout 120s di direktori mktemp)
+Stdout rantai #1 : Selesai: /Users/moreno/Document/Project Coding/IoT Baru/3_Workspace_5C/hasil/laporan_20261215.pdf (berkas perantara di hasil/dat dan hasil/stat.json disimpan).
+Stdout rantai #2 : Selesai: /Users/moreno/Document/Project Coding/IoT Baru/3_Workspace_5C/hasil/laporan_20261215.pdf (berkas perantara di hasil/dat dan hasil/stat.json disimpan).
+Status           : LULUS (PDF terbangkit bersih tanpa eksekusi perintah shell)

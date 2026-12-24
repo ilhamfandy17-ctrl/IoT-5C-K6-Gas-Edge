@@ -1,0 +1,292 @@
+{
+  "penerimaan": {
+    "diterima": 38,
+    "ditolak": 5,
+    "duplikat": 5,
+    "laju_penolakan_persen": 10.42
+  },
+  "perangkat": [
+    {
+      "device_id": "g06-b01",
+      "tenant": "g06",
+      "status_online": "online",
+      "alasan_online": "boot",
+      "fw_version_telemetri": "0.2.0",
+      "slot_aktif": "ota0",
+      "terakhir_dilihat": "2026-12-12T03:00:35Z"
+    },
+    {
+      "device_id": "g06-b02",
+      "tenant": "g06",
+      "status_online": "offline",
+      "alasan_online": "shutdown",
+      "fw_version_telemetri": "0.1.0",
+      "slot_aktif": "ota0",
+      "terakhir_dilihat": "2026-12-12T02:30:00Z"
+    },
+    {
+      "device_id": "g06-b03",
+      "tenant": "g06",
+      "status_online": "offline",
+      "alasan_online": "will",
+      "fw_version_telemetri": "0.1.0",
+      "slot_aktif": "ota0",
+      "terakhir_dilihat": "2026-12-12T03:12:00Z"
+    }
+  ],
+  "ota": [
+    {
+      "device_id": "g06-b01",
+      "campaign_id": "ota-2026-01",
+      "state": "CONFIRMED",
+      "chunk_diterima": 3,
+      "chunk_total": 3,
+      "ts_terima": "2026-12-12T03:00:35Z",
+      "lama_detik": 306658,
+      "mandek": false
+    },
+    {
+      "device_id": "g06-b03",
+      "campaign_id": "ota-2026-04-stalled",
+      "state": "DOWNLOADING",
+      "chunk_diterima": 1,
+      "chunk_total": 3,
+      "ts_terima": "2026-12-12T03:12:00Z",
+      "lama_detik": 305973,
+      "mandek": true
+    }
+  ],
+  "inferensi": [
+    {
+      "ts_efektif": "2026-12-12T02:11:00Z",
+      "device_id": "g06-b01",
+      "mode": "replay",
+      "synthetic": 0,
+      "co_ppm": 2500.0,
+      "methane_ppm": 50.0,
+      "ethylene_ppm": 5.0,
+      "latensi_inferensi_us": 492
+    },
+    {
+      "ts_efektif": "2026-12-12T02:10:00Z",
+      "device_id": "g06-b01",
+      "mode": "replay",
+      "synthetic": 1,
+      "co_ppm": 500.0,
+      "methane_ppm": 300.0,
+      "ethylene_ppm": 15.0,
+      "latensi_inferensi_us": 420
+    },
+    {
+      "ts_efektif": "2026-12-12T02:02:07Z",
+      "device_id": "g06-b02",
+      "mode": "replay",
+      "synthetic": 0,
+      "co_ppm": 30.8,
+      "methane_ppm": 59.7,
+      "ethylene_ppm": 4.94,
+      "latensi_inferensi_us": 496
+    },
+    {
+      "ts_efektif": "2026-12-12T02:02:06Z",
+      "device_id": "g06-b02",
+      "mode": "replay",
+      "synthetic": 0,
+      "co_ppm": 29.4,
+      "methane_ppm": 58.6,
+      "ethylene_ppm": 4.82,
+      "latensi_inferensi_us": 495
+    },
+    {
+      "ts_efektif": "2026-12-12T02:02:05Z",
+      "device_id": "g06-b02",
+      "mode": "replay",
+      "synthetic": 0,
+      "co_ppm": 28.0,
+      "methane_ppm": 57.5,
+      "ethylene_ppm": 4.7,
+      "latensi_inferensi_us": 494
+    },
+    {
+      "ts_efektif": "2026-12-12T02:02:04Z",
+      "device_id": "g06-b02",
+      "mode": "replay",
+      "synthetic": 0,
+      "co_ppm": 26.6,
+      "methane_ppm": 56.4,
+      "ethylene_ppm": 4.58,
+      "latensi_inferensi_us": 493
+    },
+    {
+      "ts_efektif": "2026-12-12T02:02:03Z",
+      "device_id": "g06-b02",
+      "mode": "replay",
+      "synthetic": 0,
+      "co_ppm": 25.2,
+      "methane_ppm": 55.3,
+      "ethylene_ppm": 4.46,
+      "latensi_inferensi_us": 496
+    },
+    {
+      "ts_efektif": "2026-12-12T02:02:02Z",
+      "device_id": "g06-b02",
+      "mode": "replay",
+      "synthetic": 0,
+      "co_ppm": 23.8,
+      "methane_ppm": 54.2,
+      "ethylene_ppm": 4.34,
+      "latensi_inferensi_us": 495
+    },
+    {
+      "ts_efektif": "2026-12-12T02:02:01Z",
+      "device_id": "g06-b02",
+      "mode": "replay",
+      "synthetic": 0,
+      "co_ppm": 22.4,
+      "methane_ppm": 53.1,
+      "ethylene_ppm": 4.22,
+      "latensi_inferensi_us": 494
+    },
+    {
+      "ts_efektif": "2026-12-12T02:02:00Z",
+      "device_id": "g06-b02",
+      "mode": "replay",
+      "synthetic": 0,
+      "co_ppm": 21.0,
+      "methane_ppm": 52.0,
+      "ethylene_ppm": 4.1,
+      "latensi_inferensi_us": 493
+    },
+    {
+      "ts_efektif": "2026-12-12T01:01:11Z",
+      "device_id": "g06-b01",
+      "mode": "replay",
+      "synthetic": 0,
+      "co_ppm": 29.0,
+      "methane_ppm": 58.2,
+      "ethylene_ppm": 4.85,
+      "latensi_inferensi_us": 492
+    },
+    {
+      "ts_efektif": "2026-12-12T01:01:10Z",
+      "device_id": "g06-b01",
+      "mode": "replay",
+      "synthetic": 0,
+      "co_ppm": 27.5,
+      "methane_ppm": 57.0,
+      "ethylene_ppm": 4.7,
+      "latensi_inferensi_us": 491
+    },
+    {
+      "ts_efektif": "2026-12-12T01:01:09Z",
+      "device_id": "g06-b01",
+      "mode": "replay",
+      "synthetic": 0,
+      "co_ppm": 26.0,
+      "methane_ppm": 55.8,
+      "ethylene_ppm": 4.55,
+      "latensi_inferensi_us": 495
+    },
+    {
+      "ts_efektif": "2026-12-12T01:01:08Z",
+      "device_id": "g06-b01",
+      "mode": "replay",
+      "synthetic": 0,
+      "co_ppm": 24.5,
+      "methane_ppm": 54.6,
+      "ethylene_ppm": 4.4,
+      "latensi_inferensi_us": 494
+    },
+    {
+      "ts_efektif": "2026-12-12T01:01:07Z",
+      "device_id": "g06-b01",
+      "mode": "replay",
+      "synthetic": 0,
+      "co_ppm": 23.0,
+      "methane_ppm": 53.4,
+      "ethylene_ppm": 4.25,
+      "latensi_inferensi_us": 493
+    },
+    {
+      "ts_efektif": "2026-12-12T01:01:06Z",
+      "device_id": "g06-b01",
+      "mode": "replay",
+      "synthetic": 0,
+      "co_ppm": 21.5,
+      "methane_ppm": 52.2,
+      "ethylene_ppm": 4.1,
+      "latensi_inferensi_us": 492
+    },
+    {
+      "ts_efektif": "2026-12-12T01:01:05Z",
+      "device_id": "g06-b01",
+      "mode": "replay",
+      "synthetic": 0,
+      "co_ppm": 20.0,
+      "methane_ppm": 51.0,
+      "ethylene_ppm": 3.95,
+      "latensi_inferensi_us": 491
+    },
+    {
+      "ts_efektif": "2026-12-12T01:01:04Z",
+      "device_id": "g06-b01",
+      "mode": "replay",
+      "synthetic": 0,
+      "co_ppm": 18.5,
+      "methane_ppm": 49.8,
+      "ethylene_ppm": 3.8,
+      "latensi_inferensi_us": 495
+    },
+    {
+      "ts_efektif": "2026-12-12T01:01:03Z",
+      "device_id": "g06-b01",
+      "mode": "replay",
+      "synthetic": 0,
+      "co_ppm": 17.0,
+      "methane_ppm": 48.6,
+      "ethylene_ppm": 3.65,
+      "latensi_inferensi_us": 494
+    },
+    {
+      "ts_efektif": "2026-12-12T01:01:02Z",
+      "device_id": "g06-b01",
+      "mode": "replay",
+      "synthetic": 0,
+      "co_ppm": 15.5,
+      "methane_ppm": 47.4,
+      "ethylene_ppm": 3.5,
+      "latensi_inferensi_us": 493
+    },
+    {
+      "ts_efektif": "2026-12-12T01:01:01Z",
+      "device_id": "g06-b01",
+      "mode": "replay",
+      "synthetic": 0,
+      "co_ppm": 14.0,
+      "methane_ppm": 46.2,
+      "ethylene_ppm": 3.35,
+      "latensi_inferensi_us": 492
+    },
+    {
+      "ts_efektif": "2026-12-12T01:01:00Z",
+      "device_id": "g06-b01",
+      "mode": "replay",
+      "synthetic": 0,
+      "co_ppm": 12.5,
+      "methane_ppm": 45.0,
+      "ethylene_ppm": 3.2,
+      "latensi_inferensi_us": 491
+    }
+  ],
+  "alarm": [
+    {
+      "ts_efektif": "2026-12-12T02:15:00Z",
+      "device_id": "g06-b01",
+      "jenis": "konsentrasi_tinggi",
+      "tingkat": "peringatan",
+      "nilai_pemicu": 85.0,
+      "ambang": 50.0,
+      "pesan_bersih": "Uji T-SEC-01 input/etc/passwd write18id (whoami) uname -a rm -rf /"
+    }
+  ]
+}

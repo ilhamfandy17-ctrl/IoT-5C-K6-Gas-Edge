@@ -1,0 +1,145 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}
+\usepackage{mathptmx}
+\usepackage[a4paper,margin=2.3cm]{geometry}
+\usepackage{amsmath,graphicx,booktabs,tabularx}
+\usepackage[table]{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\renewcommand{\figurename}{Gambar}
+\renewcommand{\tablename}{Tabel}
+\definecolor{navy}{HTML}{1E3A5F}
+
+% Angka hasil TIDAK diketik di berkas ini. Seluruhnya berasal dari nilai.tex (Listing D.7).
+\IfFileExists{nilai.tex}{\input{nilai}}{\input{nilai_contoh}}
+
+\title{Laporan Statistik Otomatis Platform IoT5\\
+\large Kelas 5C --- Periode \periodeAwal{} s.d. \periodeAkhir{}}
+\author{Platform Otomatis Kelas 5C (\texttt{\versiPembangkit{}})}
+\date{\waktuBangkit{}}
+
+\begin{document}
+\maketitle
+
+\section*{Metadata Laporan}
+\begin{tabularx}{\textwidth}{@{}p{5.5cm}X@{}}
+\toprule
+Periode data & \texttt{\periodeAwal{}} sampai \texttt{\periodeAkhir{}} \\
+Dibangkitkan pada & \texttt{\waktuBangkit{}} \\
+Versi pembangkit & \texttt{\versiPembangkit{}} \\
+Jumlah perangkat aktif & \jumlahPerangkat{} \\
+Baris masuk perhitungan & \barisDipakai{} \\
+Baris dikecualikan & \barisDikecualikan{} (bertanda \texttt{synthetic=true} atau \texttt{di\_luar\_rentang}) \\
+SHA-256 \texttt{stat.json} & \texttt{\footnotesize\hashStat{}} \\
+\bottomrule
+\end{tabularx}
+
+\section*{1. Kesehatan Penerimaan}
+Pada periode yang dievaluasi, platform menerima \pesanDiterima{} pesan sah, menolak \pesanDitolak{} pesan ke tabel \texttt{surat\_mati}, dan membuang \pesanDuplikat{} pesan duplikat QoS~1; proporsi penolakan adalah \proporsiPenolakan{} (\lajuPenolakan{}\%).
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Ringkasan kesehatan penerimaan platform (\texttt{hasil/stat.json}, \texttt{hasil/penghitung\_penerimaan.csv}).}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{Diterima Sah} & \textbf{Ditolak (Surat Mati)} & \textbf{Duplikat QoS 1} & \textbf{Proporsi Tolak} & \textbf{Laju Tolak (\%)} \\
+\midrule
+\pesanDiterima{} & \pesanDitolak{} & \pesanDuplikat{} & \proporsiPenolakan{} & \lajuPenolakan{} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.78\textwidth]{../hasil/gbr/penerimaan_laju.pdf}
+\caption[Laju penerimaan pesan per jam]{Laju penerimaan, penolakan, dan duplikat per jam UTC. Sumber data: \texttt{hasil/dat/penerimaan\_laju.dat}; skrip: \texttt{gnuplot/penerimaan\_laju.gp}.}
+\end{figure}
+
+\section*{2. Ketersediaan Perangkat}
+Proporsi waktu daring gabungan tercatat sebesar \proporsiDaring{} dengan total \episodeLuring{} episode luring dan akumulasi durasi luring terukur \durasiLuringTotalDetik{} detik (menyaring seluruh data \texttt{synthetic}).
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Ringkasan ketersediaan perangkat (\texttt{hasil/stat.json}, \texttt{hasil/dat/ketersediaan\_perangkat.dat}).}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+\textbf{Proporsi Waktu Daring (0--1)} & \textbf{Jumlah Episode Luring} & \textbf{Akumulasi Durasi Luring (s)} \\
+\midrule
+\proporsiDaring{} & \episodeLuring{} & \durasiLuringTotalDetik{} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.78\textwidth]{../hasil/gbr/ketersediaan_perangkat.pdf}
+\caption[Proporsi ketersediaan perangkat]{Proporsi waktu daring per indeks perangkat. Sumber data: \texttt{hasil/dat/ketersediaan\_perangkat.dat}; skrip: \texttt{gnuplot/ketersediaan\_perangkat.gp}.}
+\end{figure}
+
+\section*{3. Sebaran Hasil Inferensi (Tugas Regresi P3/D3)}
+Ringkasan lima angka dan jangkauan antarkuartil (IQR) konsentrasi prediksi gas yang tersaring bersih (\texttt{synthetic=0} dan \texttt{di\_luar\_rentang=0}) dirangkum pada Tabel~\ref{tbl:limaangka}.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Ringkasan lima angka prediksi konsentrasi P3/D3 dalam ppm (\texttt{hasil/stat.json}, \texttt{hasil/dat/sebaran\_lima\_angka\_P3.dat}).}
+\label{tbl:limaangka}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+\textbf{Target Gas} & \textbf{Min} & \textbf{Q1} & \textbf{Median} & \textbf{Q3} & \textbf{Maks} & \textbf{IQR} \\
+\midrule
+Karbon Monoksida ($\text{CO}$) & \coMin{} & \coQSatu{} & \coMedian{} & \coQTiga{} & \coMaks{} & \coIqr{} \\
+Metana ($\text{CH}_4$) & \chEmpatMin{} & \chEmpatQSatu{} & \chEmpatMedian{} & \chEmpatQTiga{} & \chEmpatMaks{} & \chEmpatIqr{} \\
+Etilena ($\text{C}_2\text{H}_4$) & \cDuaHEmpatMin{} & \cDuaHEmpatQSatu{} & \cDuaHEmpatMedian{} & \cDuaHEmpatQTiga{} & \cDuaHEmpatMaks{} & \cDuaHEmpatIqr{} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.78\textwidth]{../hasil/gbr/sebaran_inferensi_P3.pdf}
+\caption[Diagram kotak lima angka prediksi konsentrasi P3/D3]{Diagram kotak lima angka konsentrasi prediksi gas P3/D3. Sumber data: \texttt{hasil/dat/sebaran\_lima\_angka\_P3.dat}; skrip: \texttt{gnuplot/sebaran\_inferensi\_P3.gp}.}
+\end{figure}
+
+\section*{4. Kelatenan Ujung ke Ujung dan Distribusi Kumulatif}
+Selisih waktu antara cap waktu perangkat (\texttt{ts\_sync=true}) dan waktu terima platform memiliki median \latensiMedian{}~ms, persentil ke-95 \latensiPsembilanlima{}~ms, dan maksimum \latensiMaks{}~ms (median waktu inferensi internal di papan: \latensiInfPapanMedian{}~ms).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.78\textwidth]{../hasil/gbr/latensi_cdf.pdf}
+\caption[Distribusi kumulatif kelatenan ujung ke ujung]{Distribusi kumulatif empiris kelatenan ujung ke ujung. Sumber data: \texttt{hasil/dat/latensi\_cdf.dat}; skrip: \texttt{gnuplot/latensi\_cdf.gp}.}
+\end{figure}
+
+\section*{5. Ringkasan Kampanye OTA}
+Tercatat \kampanyeOtaTotal{} kampanye OTA atas \kampanyeOtaSasaran{} perangkat sasaran: \kampanyeOtaBerhasil{} berstatus \texttt{CONFIRMED}, \kampanyeOtaGagal{} berstatus \texttt{FAILED}, dan \kampanyeOtaRollback{} berstatus \texttt{ROLLED\_BACK} (durasi kampanye rerata \kampanyeOtaDurasiRerata{}~s; durasi rerata per keadaan transisi: \texttt{\kampanyeOtaDurasiPerState{}}).
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Ringkasan hasil kampanye OTA (\texttt{hasil/stat.json}, \texttt{hasil/registri\_firmware.csv}).}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+\textbf{Kampanye} & \textbf{Sasaran} & \textbf{CONFIRMED} & \textbf{FAILED} & \textbf{ROLLED\_BACK} & \textbf{Rerata Durasi (s)} \\
+\midrule
+\kampanyeOtaTotal{} & \kampanyeOtaSasaran{} & \kampanyeOtaBerhasil{} & \kampanyeOtaGagal{} & \kampanyeOtaRollback{} & \kampanyeOtaDurasiRerata{} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.78\textwidth]{../hasil/gbr/ota_timeline.pdf}
+\caption[Diagram waktu kampanye OTA]{Diagram waktu kampanye OTA per indeks kampanye. Sumber data: \texttt{hasil/dat/ota\_timeline.dat}; skrip: \texttt{gnuplot/ota\_timeline.gp}.}
+\end{figure}
+
+\section*{6. Pembandingan Antarperangkat (Uji Hipotesis)}
+\begin{itemize}
+  \item \textbf{Hipotesis Nol ($H_0$)}: Distribusi pembacaan konsentrasi $\text{CO}$ (ppm) antara perangkat \texttt{\ujiPerangkatA{}} dan \texttt{\ujiPerangkatB{}} yang menjalankan firmware berversi sama adalah identik (tidak terdapat pergeseran lokasi median).
+  \item \textbf{Hipotesis Alternatif ($H_1$)}: Distribusi pembacaan konsentrasi $\text{CO}$ (ppm) antara kedua perangkat tersebut berbeda secara sistematis (uji dua sisi).
+  \item \textbf{Hasil Statistik \& Ukuran Efek}: Dari \ujiJumlahPembandingan{} pembandingan terencana (tanpa koreksi multipel karena $m = \ujiJumlahPembandingan{}$), uji Mann--Whitney~U dua sisi menghasilkan statistik $U = \ujiStatU{}$ dengan nilai $p = \ujiPValue{}$ dan ukuran efek korelasi \emph{rank-biserial} $r = \ujiUkuranEfek{}$ (selang kepercayaan 95\%: $[\ujiCiBawah{}, \ujiCiAtas{}]$).
+  \item \textbf{Pemeriksaan Asumsi \& Keterbatasan}: Uji Mann--Whitney~U mengasumsikan kemandirian antarpengamatan, sedangkan deret waktu sensor gas memiliki autokorelasi serial positif. Karena tanpa blok penjarangan waktu asumsi kemandirian tidak terpenuhi penuh, selang kepercayaan dan nilai $p$ di atas dilaporkan sebagai indikator eksploratif perbedaan garis dasar antarperangkat, bukan kesimpulan kausal mutlak.
+\end{itemize}
+
+\end{document}

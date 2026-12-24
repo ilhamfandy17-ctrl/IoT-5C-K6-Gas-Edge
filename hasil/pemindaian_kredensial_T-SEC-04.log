@@ -1,0 +1,4 @@
+=== T-SEC-04: Pemindaian Kredensial & Kunci Privat Workspace 5C ===
+Pola dipindai : PRIVATE KEY, file .pem/.key, nilai non-kosong IOT5_MQTT_PASS di berkas terlacak
+Temuan        : 0 berkas mengandung rahasia
+Status        : LULUS

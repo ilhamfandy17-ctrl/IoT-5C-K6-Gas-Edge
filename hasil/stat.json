@@ -1,0 +1,142 @@
+{
+  "inferensi_p3": {
+    "co_ppm": {
+      "iqr": 7.2,
+      "maks": 30.8,
+      "median": 23.4,
+      "min": 12.5,
+      "n": 20,
+      "q1": 19.625,
+      "q3": 26.825,
+      "std": 5.2884
+    },
+    "ethylene_ppm": {
+      "iqr": 0.6975,
+      "maks": 4.94,
+      "median": 4.295,
+      "min": 3.2,
+      "n": 20,
+      "q1": 3.9125,
+      "q3": 4.61,
+      "std": 0.5129
+    },
+    "methane_ppm": {
+      "iqr": 5.85,
+      "maks": 59.7,
+      "median": 53.8,
+      "min": 45.0,
+      "n": 20,
+      "q1": 50.7,
+      "q3": 56.55,
+      "std": 4.2516
+    }
+  },
+  "ketersediaan": {
+    "durasi_luring_total_detik": 300.0,
+    "episode_luring": 3,
+    "per_perangkat": [
+      {
+        "device_id": "g06-b01",
+        "durasi_luring_detik": 300.0,
+        "episode_luring": 1,
+        "proporsi_daring": 0.8889
+      },
+      {
+        "device_id": "g06-b02",
+        "durasi_luring_detik": 0.0,
+        "episode_luring": 1,
+        "proporsi_daring": 1.0
+      },
+      {
+        "device_id": "g06-b03",
+        "durasi_luring_detik": 0.0,
+        "episode_luring": 1,
+        "proporsi_daring": 1.0
+      }
+    ],
+    "proporsi_daring": 0.9444
+  },
+  "latensi": {
+    "inferensi_papan_median_ms": 0.4935,
+    "maks_ms": 43.0,
+    "median_ms": 30.5,
+    "n_tersinkron": 20,
+    "p95_ms": 40.15
+  },
+  "metadata": {
+    "baris_dikecualikan": 2,
+    "baris_dipakai": 20,
+    "jumlah_perangkat": 3,
+    "periode_akhir": "2026-12-12T23:59:59Z",
+    "periode_awal": "2026-12-12T00:00:00Z",
+    "versi_pembangkit": "iot5-5c-laporan/1.1",
+    "waktu_bangkit": "2026-12-12T04:00:00Z"
+  },
+  "ota": {
+    "confirmed": 1,
+    "failed": 1,
+    "perangkat_sasaran": 3,
+    "rerata_durasi_kampanye_detik": 33.67,
+    "rerata_durasi_per_keadaan_detik": {
+      "DOWNLOADING": 12.0,
+      "OFFERED": 2.0,
+      "READY_TO_BOOT": 1.0,
+      "REBOOTING": 7.0,
+      "SELF_TEST": 10.0,
+      "VERIFYING": 2.0
+    },
+    "rolled_back": 1,
+    "total_kampanye": 3
+  },
+  "pembandingan_antarperangkat": {
+    "catatan_asumsi": "Uji Mann-Whitney U mengasumsikan kemandirian antarpengamatan, sedangkan deret waktu sensor gas memiliki autokorelasi serial; nilai p dapat terlalu optimistis sehingga dilaporkan sebagai indikator eksploratif bersama ukuran efek rank-biserial r.",
+    "ci95_atas": 1.0,
+    "ci95_bawah": 0.0871,
+    "hipotesis_alternatif": "Distribusi pembacaan konsentrasi CO (ppm) antara kedua perangkat berbeda secara sistematis (dua sisi).",
+    "hipotesis_nol": "Distribusi pembacaan konsentrasi CO (ppm) antara kedua perangkat yang menjalankan firmware berversi sama adalah identik (tidak terdapat pergeseran lokasi median).",
+    "jumlah_pembandingan": 1,
+    "koreksi_pembandingan": "Tidak diperlukan koreksi multipel (m = 1 pembandingan terencana).",
+    "n_a": 12,
+    "n_b": 8,
+    "p_value": 0.038708,
+    "perangkat_a": "g06-b01",
+    "perangkat_b": "g06-b02",
+    "u_stat": 21.0,
+    "uji": "Mann-Whitney U (dua sisi)",
+    "ukuran_efek_r": 0.5625
+  },
+  "penerimaan": {
+    "diterima": 38,
+    "ditolak": 5,
+    "duplikat": 5,
+    "laju_penolakan_persen": 10.4167,
+    "per_perangkat": [
+      {
+        "device_id": "g06-b01",
+        "diterima": 25,
+        "ditolak": 5,
+        "duplikat": 5
+      },
+      {
+        "device_id": "g06-b02",
+        "diterima": 10,
+        "ditolak": 0,
+        "duplikat": 0
+      },
+      {
+        "device_id": "g06-b03",
+        "diterima": 3,
+        "ditolak": 0,
+        "duplikat": 0
+      }
+    ],
+    "proporsi_penolakan": 0.104167,
+    "rincian_alasan_penolakan": {
+      "id_tidak_cocok": 1,
+      "json_tidak_sah": 1,
+      "medan_hilang:fw_version": 1,
+      "terlalu_besar": 1,
+      "versi_tidak_dikenal": 1
+    }
+  }
+}

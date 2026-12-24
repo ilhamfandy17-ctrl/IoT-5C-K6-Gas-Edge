@@ -1,0 +1,5 @@
+=== T-REP-01 & T-REP-02: Bukti Reproduktibilitas Dua Eksekusi Rantai Laporan ===
+Perintah tunggal : ./laporan_otomatis/jalankan.sh 2026-12-12T00:00:00Z 2026-12-12T23:59:59Z 2026-12-12T04:00:00Z
+SHA-256 stat.json Jalan #1 : e054cd781b451fe50cdb3099d15435f3623b0bc00a744ca6eb31f693c2a0ecd3
+SHA-256 stat.json Jalan #2 : e054cd781b451fe50cdb3099d15435f3623b0bc00a744ca6eb31f693c2a0ecd3
+Kecocokan byte-per-byte    : IDENTIK (LULUS)

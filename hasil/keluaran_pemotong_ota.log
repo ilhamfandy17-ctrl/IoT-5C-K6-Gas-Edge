@@ -1,0 +1,8 @@
+=== T-OTS-02: Verifikasi Pemotongan Biner OTA ===
+Berkas sumber          : iot5_edge_v0.2.0.bin (4800 byte)
+Ukuran potongan baku   : 2048 byte
+Jumlah potongan        : 3 (ukuran biner per seq: [2048, 2048, 704])
+SHA-256 biner asli     : 2bb5ad91ad7f9fa610abaeca30937fe00400e10168594d1d03f1790bd35a7725
+SHA-256 rakit ulang    : 2bb5ad91ad7f9fa610abaeca30937fe00400e10168594d1d03f1790bd35a7725
+Ukuran JSON maks chunk : 2929 byte (<= 4096 byte V6)
+Status                 : LULUS

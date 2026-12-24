@@ -1,0 +1,5 @@
+=== T-DB-03: Waktu Eksekusi Kueri Agregasi Berjendela Waktu ===
+inferensi_p3.sql: 20 baris | 1.987 ms | plan=(4, 0, 49, 'SEARCH telemetri_inferensi USING INDEX idx_inf_filter_laporan (synthetic=? AND di_luar_rentang=? AND ts_efektif>? AND ts_efektif<?)'); (31, 0, 0, 'USE TEMP B-TREE FOR ORDER BY')
+ketersediaan.sql: 7 baris | 0.432 ms | plan=(4, 0, 224, 'SCAN status_online_riwayat USING INDEX idx_online_device_ts')
+ota_kampanye.sql: 3 baris | 0.698 ms | plan=(3, 0, 216, 'SCAN k'); (19, 0, 0, 'USE TEMP B-TREE FOR ORDER BY')
+penerimaan.sql: 3 baris | 0.785 ms | plan=(7, 0, 154, 'SEARCH penghitung_penerimaan USING COVERING INDEX idx_penghitung_ts (ts_catatan>? AND ts_catatan<?)'); (16, 0, 0, 'USE TEMP B-TREE FOR GROUP BY')

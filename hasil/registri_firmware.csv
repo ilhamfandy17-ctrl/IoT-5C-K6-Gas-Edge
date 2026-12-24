@@ -1,0 +1,2 @@
+fw_version,fw_version_code,fw_sha256,fw_size_byte,chunk_size_byte,chunk_count,dibuat_pada,campaign_id,device_id,status_akhir,alasan_gagal
+0.1.0,1,9bc029a4422d5a4ac8ccad86b93b4630fd280e1a2db3e04da7ee633134297572,544656,2048,266,2026-12-24T11:20:47Z,-,-,TERDAFTAR,

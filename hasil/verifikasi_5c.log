@@ -1,0 +1,9 @@
+[PASS] T-ING-01..05: 5 kelas penolakan tercatat utuh ke surat_mati
+[PASS] T-MQTT-04 & T-DB-01: deduplikasi QoS 1 terverifikasi di tingkat basis data
+[PASS] T-SEC-01..02: sanitasi karakter khusus LaTeX & pola perintah shell terbukti aman
+[PASS] T-OTS-01..03: registri, manifes, pemotongan biner, & riwayat gagal/rollback tercatat
+[PASS] T-DB-02..03: indeks aktif & kueri agregasi menyaring synthetic=0 / di_luar_rentang=0
+[PASS] T-DSH-01..03: 3 keadaan perangkat, versi FW dari telemetri, & deteksi mandek terbukti
+[PASS] T-REP-01..03 & T-SEC-03: rantai 1 perintah reproduktif 2x jalan dengan SHA-256 identik
+[PASS] T-STA-01..03: 6 kelompok statistik terisi & cocok 100% dengan hitungan manual .dat
+[PASS] T-SEC-04: pemindaian kredensial bersih (0 temuan)

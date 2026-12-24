@@ -1,0 +1,8 @@
+=== T-MQTT-04 & T-DB-01: Bukti Deduplikasi QoS 1 Pasca-Putus Sesi ===
+Perangkat uji            : g06-b01 (topik: iot5/g06/g06-b01/telemetry/inference)
+Pesan unik diterbitkan   : 12
+Kirim ulang QoS 1        : 5 (simulasi putus jaringan sebelum PUBACK)
+Total paket tiba         : 17
+Baris unik tersimpan DB  : 12 (sama persis dengan pesan unik diterbitkan)
+Mekanisme penegakan      : Batasan basis data UNIQUE (device_id, msg_id) di skema.sql
+Status                   : LULUS
